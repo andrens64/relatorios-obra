@@ -1,0 +1,147 @@
+/* Identidade visual copiada do app financeiro da D.S Engenharia e Construções:
+   fundo cinza claro, cartões brancos, azul-aço como cor de ação, rótulos em maiúsculas, Inter pesado.
+   Adaptada para celular, com botões grandes para usar na obra. */
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(../fontes/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(../fontes/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:700;font-display:swap;src:url(../fontes/inter-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:800;font-display:swap;src:url(../fontes/inter-latin-800-normal.woff2) format("woff2")}
+
+:root{--bg:#f3f3f3;--card:#fff;--ink:#161616;--mute:#6a6f73;--line:#e8e8e6;--soft:#f6f6f4;--field:#faf9f7;--btn2:#ebebe9;--acc:#5f8296;--acc-t:#fff;--warn:#c8483f;--ok:#3d9470;--hi:#d9a441;--sh:0 1px 3px rgba(0,0,0,.07),0 1px 2px rgba(0,0,0,.04);--fb:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#131517;--card:#1c1f22;--ink:#f1f2f2;--mute:#99a1a6;--line:#2b3034;--soft:#23272a;--field:#17191b;--btn2:#2a2f33;--acc:#8fb1c4;--acc-t:#0e1519;--warn:#ef7f76;--ok:#5cc29a;--hi:#e2b152;--sh:0 1px 3px rgba(0,0,0,.4);color-scheme:dark}}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--fb);-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom,0)}
+h1,h2,h3{font-family:var(--fb);margin:0}
+button,input,textarea,select{font-family:var(--fb)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+/* Barra da marca (igual ao menu do app financeiro) */
+.marca{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;background:var(--card);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top,0)) 16px 10px}
+.marca .voltar{all:unset;display:grid;place-items:center;width:44px;height:44px;margin-left:-8px;border-radius:12px;color:var(--ink);cursor:pointer}
+.marca .voltar:active{background:var(--soft)}
+.brand b{display:block;font:800 16px var(--fb);letter-spacing:-.02em;line-height:1.1}
+.brand small{display:block;margin-top:3px;font:700 8.5px var(--fb);letter-spacing:.3em;color:var(--acc);text-transform:uppercase}
+.salvo{margin-left:auto;font-size:12px;font-weight:600;color:var(--mute);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.salvo::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.salvo.salvando::before{background:var(--hi)}
+.salvo.erro{color:var(--warn)}.salvo.erro::before{background:var(--warn)}
+
+main{padding:16px 16px 120px;max-width:720px;margin:0 auto}
+
+/* Faixa de título azul-aço (como o cabeçalho do app financeiro) */
+.top{background:var(--acc);color:var(--acc-t);border-radius:12px;padding:20px;margin-bottom:18px;box-shadow:0 6px 18px color-mix(in srgb,var(--acc) 28%,transparent)}
+.top h1{font-size:22px;font-weight:800;letter-spacing:-.025em;line-height:1.15}
+.top p{margin:6px 0 0;color:color-mix(in srgb,var(--acc-t) 88%,transparent);font-size:14.5px}
+
+.box{background:var(--card);border-radius:12px;box-shadow:var(--sh);margin-bottom:16px;overflow:hidden}
+.box>h2,.sec{font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;padding:18px 18px 10px}
+.sec{padding:22px 2px 10px}
+.pad{padding:0 18px 18px}
+
+/* Botões grandes para uso com luva/sol na obra */
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;font:700 15px var(--fb);text-transform:uppercase;letter-spacing:.05em;border:0;background:var(--btn2);color:var(--ink);padding:14px 18px;border-radius:12px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:filter .15s,transform .05s}
+.btn:active{transform:scale(.985);filter:brightness(.95)}
+.btn.p{background:var(--acc);color:var(--acc-t);box-shadow:0 4px 12px color-mix(in srgb,var(--acc) 32%,transparent)}
+.btn.g{min-height:68px;font-size:17px}
+.btn.d{color:var(--warn)}
+.btn.sm{min-height:44px;width:auto;padding:8px 14px;font-size:13.5px;font-weight:600;text-transform:none;letter-spacing:0;border-radius:10px}
+.btn svg{flex:none}
+.btn:disabled{opacity:.5}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>.btn{flex:1}
+.top .btn{background:var(--acc-t);color:var(--acc);box-shadow:none;margin-top:16px}
+
+/* Campos */
+label.campo{display:grid;gap:6px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin-bottom:14px}
+input,textarea,select{font:400 17px var(--fb);color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:12px;padding:14px;width:100%;min-height:52px;transition:border-color .15s,box-shadow .15s}
+input:focus,textarea:focus,select:focus{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent);outline:none}
+textarea{resize:vertical;line-height:1.5}
+
+/* Cartão "Em andamento" */
+.andamento{border:2px solid var(--hi)}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:3px 11px;border-radius:999px;font-size:12.5px;font-weight:700;background:color-mix(in srgb,currentColor 12%,transparent);white-space:nowrap}
+.tag::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.tag.h{color:#a8780f}.tag.k{color:var(--ok)}
+@media(prefers-color-scheme:dark){.tag.h{color:#e0b43c}}
+.rel-t{font:800 19px var(--fb);letter-spacing:-.02em;margin:10px 0 4px}
+.meta{color:var(--mute);font-size:14.5px;margin:0}
+
+/* Histórico */
+.lista{list-style:none;margin:0;padding:0}
+.lista li{border-top:1px solid var(--line)}
+.lista button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;padding:14px 18px;min-height:64px;cursor:pointer}
+.lista button:active{background:var(--soft)}
+.lista .t{flex:1;min-width:0}
+.lista .t b{display:block;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lista .t small{display:block;color:var(--mute);font-size:13.5px}
+.empty{padding:28px 18px;text-align:center;color:var(--mute)}
+
+/* Fotos */
+.foto{background:var(--card);border-radius:12px;box-shadow:var(--sh);margin-bottom:16px;overflow:hidden}
+.foto-cab{display:flex;align-items:center;gap:8px;padding:12px 14px}
+.foto-cab b{font:800 13px var(--fb);text-transform:uppercase;letter-spacing:.08em}
+.foto-cab .hora{color:var(--mute);font-size:13.5px;font-weight:600}
+.foto-cab .acoes{margin-left:auto;display:flex;gap:6px}
+.ib{all:unset;display:grid;place-items:center;width:44px;height:44px;border-radius:10px;background:var(--btn2);color:var(--ink);cursor:pointer}
+.ib:active{filter:brightness(.92)}
+.ib:disabled{opacity:.3}
+.ib.d{color:var(--warn)}
+.foto img{display:block;width:100%;max-height:70vh;object-fit:contain;background:#0001}
+.foto textarea{border:0;border-top:1px solid var(--line);border-radius:0;min-height:120px;background:var(--card);font-size:17px}
+.foto textarea:focus{box-shadow:inset 0 0 0 2px var(--acc)}
+
+/* Barra fixa de ações no rodapé */
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:6;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0))}
+.barra .row{max-width:720px;margin:0 auto;flex-wrap:nowrap}
+.barra .btn{text-transform:none;letter-spacing:0;font-size:16.5px;white-space:nowrap;padding:14px 10px;gap:8px}
+
+/* Diálogo */
+dialog{border:0;border-radius:16px;background:var(--card);color:var(--ink);padding:22px;width:min(480px,92vw);box-shadow:0 24px 70px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(20,22,24,.5)}
+dialog h2{font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+dialog p{margin:0 0 18px;color:var(--mute)}
+dialog .row{margin-top:8px}
+.opc{display:flex;align-items:center;gap:12px;padding:12px 0;font-size:16px;cursor:pointer}
+.opc input{width:26px;height:26px;min-height:0;flex:none;accent-color:var(--acc)}
+
+.aviso{font-size:13.5px;color:var(--mute);text-align:center;margin:14px 0 0}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;font-size:14.5px;z-index:9;max-width:90vw;text-align:center}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Dados do relatório recolhíveis */
+.dados summary{list-style:none;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:16px 18px;cursor:pointer;min-height:64px}
+.dados summary::-webkit-details-marker{display:none}
+.dados summary span{font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+.dados summary small{grid-column:1;color:var(--mute);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dados summary em{grid-column:2;grid-row:1/3;font-style:normal;font-weight:700;font-size:14px;color:var(--acc);background:var(--soft);padding:10px 14px;border-radius:10px}
+.dados[open] summary em{display:none}
+.dados[open] summary small{display:none}
+.concl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:14px 18px}
+.concl .btn{margin-left:auto}
+/* Botão "Anotar" sobre a foto */
+.fimg{position:relative}
+.fimg img{cursor:pointer}
+.anotar{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:10px 16px;min-height:44px;font:700 14.5px var(--fb);background:rgba(20,22,24,.72);color:#fff;backdrop-filter:blur(4px);cursor:pointer}
+.anotar:active{background:rgba(20,22,24,.9)}
+
+/* Editor de anotações em tela cheia */
+.anot{position:fixed;inset:0;z-index:20;background:#111315;color:#fff;display:flex;flex-direction:column;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+.anot-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px}
+.anot-top b{font:800 13px var(--fb);text-transform:uppercase;letter-spacing:.08em}
+.anot-b{border:0;border-radius:10px;min-height:44px;padding:8px 16px;font:700 15px var(--fb);background:#2a2f33;color:#fff;cursor:pointer}
+.anot-b.p{background:#8fb1c4;color:#0e1519}
+.anot-b:disabled{opacity:.6}
+.anot-area{flex:1;min-height:0;display:grid;place-items:center;padding:6px}
+.anot-area canvas{max-width:100%;max-height:100%;touch-action:none;display:block;border-radius:4px}
+.anot-ferr,.anot-texto{background:#1c1f22;padding:10px 10px 12px;display:grid;gap:10px}
+.anot-linha{display:flex;gap:6px;align-items:center;justify-content:space-between}
+.anot-texto input{background:#111315;color:#fff;border-color:#2b3034}
+.anot-texto .anot-b{flex:1}
+.ferrs button,.anot .ico,.anot .esp{flex:1;display:grid;justify-items:center;align-content:center;gap:2px;min-height:56px;border:0;border-radius:12px;background:#2a2f33;color:#dfe5e8;cursor:pointer;padding:4px 2px}
+.ferrs button small,.anot .ico small,.anot .esp small{font:600 11px var(--fb)}
+.ferrs button.on{background:#8fb1c4;color:#0e1519}
+.anot .ico:disabled{opacity:.35}
+.anot .esp i{display:block;width:26px;border-radius:99px;margin:6px 0 4px}
+.anot .cor{flex:none;width:40px;height:40px;border-radius:50%;border:3px solid #2a2f33;background:var(--c);cursor:pointer;padding:0}
+.anot .cor.on{border-color:#fff;box-shadow:0 0 0 2px #8fb1c4}
